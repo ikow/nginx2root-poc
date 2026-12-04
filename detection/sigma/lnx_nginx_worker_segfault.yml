@@ -1,0 +1,26 @@
+title: 'nginx Worker Exits With SIGSEGV'
+id: 'af4f8c02-a342-4dc0-a245-4b428cebe91f'
+status: experimental
+description: 'Finds nginx worker memory-corruption crashes in normalized error logs. Investigate alongside HTTP/2 telemetry and process events.'
+references:
+    - 'https://nginx.org/en/security_advisories.html'
+author: 'Qi Deng'
+date: '2026-12-04'
+tags:
+    - attack.impact
+    - attack.t1499.004
+    - cve.2026.123007
+logsource:
+    product: linux
+    service: nginx
+    definition: 'Map the nginx error-log line to Message.'
+detection:
+    crash:
+        Message|contains|all:
+            - 'worker process'
+            - 'exited on signal 11'
+    condition: crash
+falsepositives:
+    - 'Other nginx or third-party module defects'
+    - 'Unrelated hardware or memory corruption'
+level: medium

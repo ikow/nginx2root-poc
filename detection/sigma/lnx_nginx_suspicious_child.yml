@@ -1,0 +1,37 @@
+title: 'nginx Worker Starts a Shell or Transfer Tool'
+id: '73d83746-c991-48ec-958f-1f7aad421a0a'
+status: experimental
+description: 'Detects unexpected direct child processes of nginx. This is a post-exploitation heuristic, not a CVE-specific proof.'
+references:
+    - 'https://nginx.org/en/security_advisories.html'
+    - 'https://www.rapid7.com/blog/post/etr-nginx-remote-code-execution-vulnerability-cve-2026-123007/'
+author: 'Qi Deng'
+date: '2026-12-04'
+tags:
+    - attack.execution
+    - attack.t1059.004
+    - attack.t1105
+    - cve.2026.123007
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    parent:
+        ParentImage|endswith: '/nginx'
+    child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/busybox'
+            - '/curl'
+            - '/wget'
+            - '/python'
+            - '/python3'
+            - '/perl'
+            - '/nc'
+            - '/ncat'
+    condition: parent and child
+falsepositives:
+    - 'Intentional nginx modules or local automation that execute helper programs'
+level: high

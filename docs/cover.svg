@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">nginx2root</title>
+  <desc id="description">Original research diagram connecting nginx HTTP/2, a container worker, and verified Linux host root.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#071322"/><stop offset="1" stop-color="#111c32"/></linearGradient>
+    <linearGradient id="line" x2="1"><stop stop-color="#38e0a3"/><stop offset="1" stop-color="#68b5ff"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#35516c" stroke-opacity=".22"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#64b9df"/></marker>
+  </defs>
+  <rect width="1280" height="640" fill="url(#background)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect x="72" y="65" width="8" height="150" rx="4" fill="#38e0a3"/>
+  <text x="110" y="104" fill="#75dab9" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="17" letter-spacing="4">VULNERABILITY RESEARCH / 2026</text>
+  <text x="105" y="181" fill="#f0f7ff" font-family="Inter,Helvetica,Arial,sans-serif" font-size="72" font-weight="750" letter-spacing="-3">nginx<tspan fill="#38e0a3">2</tspan>root</text>
+  <text x="110" y="229" fill="#acbfd4" font-family="Inter,Helvetica,Arial,sans-serif" font-size="26">From HTTP/2 accounting to Linux host-root verification</text>
+  <path d="M 374 394 H 453 M 827 394 H 906" stroke="url(#line)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="76" y="320" width="296" height="148" rx="14" fill="#10283b" stroke="#2d776a"/>
+  <text x="104" y="357" fill="#51ddb1" font-family="ui-monospace,Consolas,monospace" font-size="13" letter-spacing="2">01 / NETWORK</text>
+  <text x="104" y="401" fill="#f0f7ff" font-family="Inter,Helvetica,Arial,sans-serif" font-size="28" font-weight="650">nginx HTTP/2</text>
+  <text x="104" y="436" fill="#a9bed1" font-family="ui-monospace,Consolas,monospace" font-size="16">CVE-2026-123007</text>
+  <rect x="455" y="320" width="370" height="148" rx="14" fill="#10283b" stroke="#345b83"/>
+  <text x="483" y="357" fill="#73bbff" font-family="ui-monospace,Consolas,monospace" font-size="13" letter-spacing="2">02 / KERNEL</text>
+  <text x="483" y="401" fill="#f0f7ff" font-family="Inter,Helvetica,Arial,sans-serif" font-size="28" font-weight="650">SCTPhantom</text>
+  <text x="483" y="436" fill="#a9bed1" font-family="ui-monospace,Consolas,monospace" font-size="16">CVE-2026-64564</text>
+  <rect x="908" y="320" width="296" height="148" rx="14" fill="#132b37" stroke="#4e8d75"/>
+  <text x="936" y="357" fill="#51ddb1" font-family="ui-monospace,Consolas,monospace" font-size="13" letter-spacing="2">03 / EVIDENCE</text>
+  <text x="936" y="401" fill="#f0f7ff" font-family="Inter,Helvetica,Arial,sans-serif" font-size="28" font-weight="650">Host root</text>
+  <text x="936" y="436" fill="#a9bed1" font-family="ui-monospace,Consolas,monospace" font-size="16">uid=0 · live PTY</text>
+  <path d="M76 529 H1204" stroke="#2b425a"/>
+  <text x="76" y="575" fill="#b9cbdb" font-family="Inter,Helvetica,Arial,sans-serif" font-size="18">PoC · Environment · Detection · Verification</text>
+  <text x="1204" y="575" text-anchor="end" fill="#6f90ad" font-family="ui-monospace,Consolas,monospace" font-size="16">Qi Deng / ikow</text>
+</svg>

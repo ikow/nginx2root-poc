@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-04",
+  "target_architecture": "linux/amd64",
+  "nginx_vulnerable": {
+    "version": "1.31.8",
+    "image": "nginx@sha256:5ab5b0b01097420873a3f3330f44248e34a3c2a3e8d5ee30658aeae8cb7435da",
+    "binary_sha256": "f617a134aed388efdfdc3bbe76f90c8c82f95f5a6c86d303b786e40245c13662",
+    "libc_sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92"
+  },
+  "nginx_patched_control": {
+    "version": "1.31.9",
+    "image": "nginx@sha256:5b9ebb95001cc4f5242fbc3e1a9ac76d313c8ba197c7e5803a77d3f7879f0cda",
+    "binary_sha256": "c80d58ce0103b882a2915f361a1636a69d10a60290de6e86c5854a0eb55e9ffe",
+    "libc_sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92"
+  },
+  "probe_runtime": "python:3.10-slim-bookworm@sha256:5be5aaecb962a41567bc8041f1e9e3432cb085b037fe057f9a562630b2e4b370",
+  "public_comparison": {
+    "verified_at": "2026-12-04",
+    "client_platform": "linux/arm64",
+    "client_python": "3.10.22",
+    "client_openssl": "OpenSSL 3.0.22 25 Aug 2026",
+    "target_execution": "linux/amd64 under local Docker emulation",
+    "vulnerable_result": "accounting-overcredit-confirmed",
+    "patched_result": "not-confirmed",
+    "positive_exit": 0,
+    "negative_exit": 1
+  },
+  "detection_validation": {
+    "suricata_version": "8.0.8",
+    "amd64_image": "jasonish/suricata@sha256:a8277a84662969927de6bf6fd1848f64f353e47dd498d1b7d11f75b89096be1f",
+    "arm64_image": "jasonish/suricata@sha256:6b22dd6d33f6667e19e5cad967ec40945b4c1c0165f22dfbfee1debc8d06a6ea"
+  },
+  "full_chain_reference": {
+    "kernel": "6.12.95+deb13-amd64",
+    "cpu": "Intel Broadwell",
+    "nginx_configuration_sha256": "c8db8356b7dcc3424cae685dffb2d22d901465b446948a55696f19622f2e34da",
+    "stage2_source_sha256": "ef84f6f490ad4af3e83a390ec5d4526b4fe7572d2e8e64e5b09cb4c6ce4938dc",
+    "tested_payload_sha256": "51b343d7529c0ddba3127908eeecce43c8adff2bb40b9cd930264adea6dc153c",
+    "note": "The two-container HTTP/2 lab does not reproduce the host-kernel escape."
+  }
+}

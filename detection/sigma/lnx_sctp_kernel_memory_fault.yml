@@ -1,0 +1,36 @@
+title: 'SCTP Kernel Memory Fault'
+id: 'b16124dd-9c4b-4e74-aed7-72caf4a49022'
+status: experimental
+description: 'Finds memory-fault reports mentioning SCTP in a grouped kernel oops or KASAN event. Successful exploitation may be silent.'
+references:
+    - 'https://matrix.tencent.com/en/2026/08/06/sctphantom-CVE-2026-64564'
+    - 'https://git.kernel.org/stable/c/9b2854f86f0b56e9027d68e7a3fc909d1a9b566f'
+author: 'Qi Deng'
+date: '2026-12-04'
+tags:
+    - attack.privilege_escalation
+    - attack.t1068
+    - cve.2026.64564
+logsource:
+    product: linux
+    service: kernel
+    definition: 'Collect and group multiline kernel fault records into Message.'
+detection:
+    subsystem:
+        Message|contains:
+            - 'sctp_process_asconf'
+            - 'sctp_assoc_set_primary'
+            - 'sctp_assoc_del_nonprimary_peers'
+            - 'sctp_transport'
+            - 'net/sctp/'
+    fault:
+        Message|contains:
+            - 'BUG: KASAN:'
+            - 'use-after-free'
+            - 'general protection fault'
+            - 'unable to handle kernel'
+            - 'Oops:'
+    condition: subsystem and fault
+falsepositives:
+    - 'Other SCTP defects or deliberate kernel testing'
+level: high

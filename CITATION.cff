@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: 'Please cite this repository and the original vulnerability research.'
+type: software
+title: 'nginx2root: nginx HTTP/2 and Linux SCTP Exploit Research'
+authors:
+  - family-names: Deng
+    given-names: Qi
+    affiliation: 'Independent security research'
+repository-code: 'https://github.com/ikow/nginx2root-poc'
+url: 'https://github.com/ikow/nginx2root-poc'
+license: MIT
+abstract: 'Public accounting-only PoC, pinned nginx comparison lab, read-only inventory, detection rules, and verified-scope documentation for CVE-2026-123007 and CVE-2026-64564 (SCTPhantom).'
+keywords:
+  - nginx2root
+  - nginx2shell
+  - nginx
+  - HTTP/2
+  - CVE-2026-123007
+  - CVE-2026-64564
+  - SCTPhantom
+  - Linux
+  - container escape
+  - vulnerability research
