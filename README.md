@@ -4,14 +4,15 @@
 
 **CVE-2026-123007 · CVE-2026-64564 / SCTPhantom · nginx security research · Linux container escape**
 
-Public research companion for **nginx2root**: an nginx HTTP/2 flow-control accounting PoC, a pinned vulnerable-versus-patched Docker lab, read-only inventory, detection rules, and a documented full-chain verification record. The complete nginx-to-shell / host-root implementation is distributed separately; it is not hidden somewhere in this repository.
+Public research companion for **nginx2root**: an nginx HTTP/2 flow-control accounting PoC, a pinned vulnerable-versus-patched Docker lab, read-only inventory, detection rules, and a documented full-chain verification record. The complete nginx-to-shell / host-root implementation is included inline in the paid section of the published article; it is not hidden somewhere in this repository.
 
-**Author:** [Qi Deng](https://github.com/ikow) · **Write-up:** [Substack — article forthcoming](https://qideng.substack.com) · **Related:** [PHP2Shell](https://github.com/ikow/php2shell-poc) / [Java4Shell](https://github.com/ikow/java4shell-poc)
+**Author:** [Qi Deng](https://github.com/ikow) · **Write-up:** [nginx2root: From nginx HTTP/2 RCE to a Verified Linux Host-Root Shell](https://qideng.substack.com/p/nginx2root-from-nginx-http2-rce-to) · **Related:** [PHP2Shell](https://github.com/ikow/php2shell-poc) / [Java4Shell](https://github.com/ikow/java4shell-poc)
 
 ## Start Here
 
 | Goal | Start here |
 | --- | --- |
+| Read the end-to-end research write-up | [Published Substack article](https://qideng.substack.com/p/nginx2root-from-nginx-http2-rce-to) |
 | Understand the vulnerabilities and chain | [Technical analysis](details/ANALYSIS.md) |
 | Reproduce the public accounting oracle | [PoC guide](poc/README.md) |
 | Run the real nginx comparison lab | [Environment guide](env/README.md) |
@@ -62,15 +63,15 @@ The tested container was already privileged and permitted the required namespace
 
 ## Public and Paid Material
 
-| Public repository | Separate paid research delivery |
+| Public repository | Paid section of the article |
 | --- | --- |
 | Root-cause explanation and upstream references | Complete nginx-to-shell client and target profile |
 | Bounded accounting-only PoC | Full-chain runner and checksum-verified payload delivery |
 | Real vulnerable/patched nginx lab | Kernel-specific Stage 2 and live PTY handoff |
 | Inventory, detection, mitigation, tests | Reproduction/troubleshooting notes and source manifest |
-| Curated verification summary | Operational source bundle, not raw private run evidence |
+| Curated verification summary | Complete inline source reconstruction, not raw private run evidence |
 
-The upstream vulnerabilities and original research are already public. The paid material covers this project's verified integration and reproducibility work, not exclusive ownership of a CVE. The article permalink and delivery terms will be added after publication. No paid archive or full-chain code is stored in Git history, releases, or public CI artifacts.
+The upstream vulnerabilities and original research are already public. The [published article](https://qideng.substack.com/p/nginx2root-from-nginx-http2-rce-to) covers this project's verified integration and reproducibility work, not exclusive ownership of a CVE. Its paid section includes the important exploit code and a copyable script that reconstructs all 46 reviewed source files plus `SHA256SUMS`; no separate source-package download is required. No paid archive or full-chain code is stored in Git history, releases, or public CI artifacts.
 
 ## Repository Layout
 
@@ -96,7 +97,7 @@ docker compose -f env/compose.yaml config --quiet
 
 With the lab running, `python3 tools/test_lab.py` repeats both real controls. The GitHub Actions workflow runs offline checks and a pinned Suricata engine test; its optional manual live-comparison job runs the actual nginx PoC.
 
-The release check audits the current Git index and worktree against an explicit file allowlist, rejects private artifact paths and symlinks, and checks for common credential markers. It does not replace a review of repository history or an authenticated paid-download system.
+The release check audits the current Git index and worktree against an explicit file allowlist, rejects private artifact paths and symlinks, and checks for common credential markers. It does not replace a review of repository history or subscriber access controls.
 
 ## Credits and License
 

@@ -21,6 +21,7 @@ Source review date: **December 4, 2026**. Version tables should be rechecked bef
 
 ## Detection and Publication
 
+- [Published nginx2root write-up](https://qideng.substack.com/p/nginx2root-from-nginx-http2-rce-to) — end-to-end integration, verified host-root scope, and inline source delivery.
 - [Suricata HTTP/2 rule keywords](https://docs.suricata.io/en/latest/rules/http2-keywords.html) — what an HTTP/2-aware sensor can match.
 - [Sigma rule specification](https://sigmahq.io/sigma-specification/specification/sigma-rules-specification.html) — portable detection-rule structure.
 - [GitHub repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) — discoverability metadata.

@@ -29,6 +29,8 @@ The scanner's version classifications and ALPN check are inventory only. Neither
 | Host proof | UID/EUID 0, PID 1 `systemd`, matching initial user/mount/PID namespaces |
 | Live-shell check | A fresh PTY challenge returned UID 0; verification recorded `Interactive host shell verified: uid=0 init=systemd` |
 | Successful Stage 1 attempt | Attempt 2 of the recorded run |
+| Successful Stage 1 duration | 361.70 seconds to payload dispatch, approximately six minutes |
+| Full Stage 1 traffic | Approximately 119.02 GiB (127.8 GB) of application plaintext per complete attempt; TLS wire overhead is additional |
 
 The download stage enforced the SHA-256 of the binary it delivered. The host callback was authenticated to the run, and the runner required the live PTY challenge after receiving the host proof. The authoritative run did not use debugger-injected state, a target-side administrative bootstrap, a privileged watcher, or a preinstalled root shell.
 
@@ -42,13 +44,13 @@ The download stage enforced the SHA-256 of the binary it delivered. The host cal
 | Tested Stage 2 source | `ef84f6f490ad4af3e83a390ec5d4526b4fe7572d2e8e64e5b09cb4c6ce4938dc` |
 | Tested Stage 2 binary | `51b343d7529c0ddba3127908eeecce43c8adff2bb40b9cd930264adea6dc153c` |
 
-These fingerprints identify the recorded artifacts; a different compiler or userspace can legitimately produce a different binary hash. The source bundle's own manifest is the delivery-integrity authority.
+These fingerprints identify the recorded artifacts; a different compiler or userspace can legitimately produce a different binary hash. The source manifest reproduced in the [published article](https://qideng.substack.com/p/nginx2root-from-nginx-http2-rce-to) is the delivery-integrity authority.
 
 ## Compatibility and Limits
 
 - The reference container was already privileged and allowed the required namespace operations. More restrictive deployments need their own validation.
 - Matching an image digest does not select the host CPU's glibc copy implementation or reproduce allocator state.
-- The complete Stage 1 attempt sends approximately **119.02 GiB of application plaintext** and remains heap-sensitive. The public accounting-only probe does not perform that transfer.
+- Both recorded attempts completed the high-volume flow-control phase; the first failed at a later heap-reclaim synchronization point after 351.91 seconds. The two-attempt reference run therefore sent over 200 GB of application plaintext. This is a measurement of the tested implementation, not a universal minimum for the vulnerability or a claim about the target's RAM usage. The public accounting-only probe does not perform that transfer.
 - Earlier attempts failed at different disclosure/reclaim stages. Success on the reference placement is not a universal reliability claim.
 - A patched installed kernel package is not evidence that the machine is running that kernel.
 - This repository's non-privileged Docker comparison lab does not reproduce the host-kernel stage.

@@ -7,7 +7,7 @@ authors:
     given-names: Qi
     affiliation: 'Independent security research'
 repository-code: 'https://github.com/ikow/nginx2root-poc'
-url: 'https://github.com/ikow/nginx2root-poc'
+url: 'https://qideng.substack.com/p/nginx2root-from-nginx-http2-rce-to'
 license: MIT
 abstract: 'Public accounting-only PoC, pinned nginx comparison lab, read-only inventory, detection rules, and verified-scope documentation for CVE-2026-123007 and CVE-2026-64564 (SCTPhantom).'
 keywords:
